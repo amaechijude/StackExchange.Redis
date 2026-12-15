@@ -210,6 +210,7 @@ body.docs-nav-collapsed .docs-sidebar {
   }
 
   .main-content .docs-pager-link {
+    flex: 0 0 auto;
     max-width: none;
   }
 
