@@ -38,6 +38,9 @@
     <div id="docs-nav-scrim" class="docs-nav-scrim" aria-hidden="true"></div>
 
     <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-nav-top">
+        <button type="button" id="docs-nav-close" class="docs-nav-close" aria-controls="docs-sidebar" aria-label="Close documentation navigation">&times;</button>
+      </div>
       <nav class="docs-nav">
         {% assign current_url = page.url | replace: '.html', '' | replace: '/index', '' %}
         {% if current_url == '' %}{% assign current_url = '/' %}{% endif %}
@@ -61,6 +64,8 @@
         {% endfor %}
       </nav>
     </aside>
+
+    <button type="button" id="docs-nav-open" class="docs-nav-open" aria-controls="docs-sidebar" aria-expanded="true" aria-label="Open documentation navigation">&raquo;</button>
 
     <main id="content" class="main-content" role="main">
       {{ content }}

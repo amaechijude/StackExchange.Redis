@@ -6,7 +6,9 @@
     var body = document.body;
     var toggle = document.getElementById("docs-nav-toggle");
     var scrim = document.getElementById("docs-nav-scrim");
-    if (!toggle || !scrim) return;
+    var closeButton = document.getElementById("docs-nav-close");
+    var openButton = document.getElementById("docs-nav-open");
+    if (!toggle || !scrim || !closeButton || !openButton) return;
 
     var mobile = window.matchMedia("(max-width: 900px)");
     var storageKey = "seredis-docs-nav-collapsed";
@@ -20,17 +22,26 @@
             ? body.classList.contains("docs-nav-open")
             : !body.classList.contains("docs-nav-collapsed");
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        openButton.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function setCollapsed(collapsed) {
+        body.classList.toggle("docs-nav-collapsed", collapsed);
+        try { window.localStorage.setItem(storageKey, String(collapsed)); } catch (e) { /* ignore */ }
+        sync();
     }
 
     toggle.addEventListener("click", function () {
         if (mobile.matches) {
             body.classList.toggle("docs-nav-open");
+            sync();
         } else {
-            var collapsed = body.classList.toggle("docs-nav-collapsed");
-            try { window.localStorage.setItem(storageKey, String(collapsed)); } catch (e) { /* ignore */ }
+            setCollapsed(!body.classList.contains("docs-nav-collapsed"));
         }
-        sync();
     });
+
+    closeButton.addEventListener("click", function () { setCollapsed(true); });
+    openButton.addEventListener("click", function () { setCollapsed(false); });
 
     function closeMobile() {
         body.classList.remove("docs-nav-open");
