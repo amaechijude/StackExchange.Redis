@@ -103,28 +103,4 @@
   section: Diagnostics
 - title: Analyzer rules
   url: /rules/
-  section: Analyzer rules
-- title: "SER300: Conditional argument"
-  url: /rules/SER300
-  section: Analyzer rules
-- title: "SER301: Single atomic operation"
-  url: /rules/SER301
-  section: Analyzer rules
-- title: "SER302: Redundant condition"
-  url: /rules/SER302
-  section: Analyzer rules
-- title: "SER303: Compound command"
-  url: /rules/SER303
-  section: Analyzer rules
-- title: "SER304: Variadic overload"
-  url: /rules/SER304
-  section: Analyzer rules
-- title: "SER305: Waiting on a queued command"
-  url: /rules/SER305
-  section: Analyzer rules
-- title: "SER306: Waiting on fire-and-forget"
-  url: /rules/SER306
-  section: Analyzer rules
-- title: "SER350: Language version too low"
-  url: /rules/SER350
-  section: Analyzer rules
+  section: Diagnostics
